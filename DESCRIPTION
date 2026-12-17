@@ -1,0 +1,25 @@
+Package: packagename
+Version: 0.0.9000
+Title: What the Package Does
+Description: Add a one-paragraph description of what the package does,
+    which problems it solves and what inputs and outputs it uses.
+Authors@R: person(
+    "RECETOX Maintainers",
+    email = "recetox@recetox.chem.ucl.ac.uk",
+    role = c("cre", "aut"))
+License: MIT + file LICENSE
+URL: https://github.com/RECETOX/packagename
+BugReports: https://github.com/RECETOX/packagename/issues
+Depends:
+    R (>= 4.3.0)
+Imports:
+    stats
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Encoding: UTF-8
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2

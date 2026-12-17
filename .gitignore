@@ -1,0 +1,23 @@
+# R / RStudio
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# Build & check artifacts
+*.o
+*.so
+*.dll
+src-i386/
+src-x64/
+packagename*.tar.gz
+*.Rcheck/
+
+# Generated documentation
+docs/
+pkgdown/
+inst/doc
+
+# Coverage
+coverage/

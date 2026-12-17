@@ -1,0 +1,47 @@
+# All CI logic lives in RECETOX/github-actions (.github/workflows/*.yml@v1).
+# This file only declares which reusable workflow to call and which inputs to
+# pass. Do not add steps here - change the shared workflow upstream instead.
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rcheck:
+    uses: RECETOX/github-actions/.github/workflows/r-package.yml@v1
+    with:
+      # Defaults: R release x (ubuntu-latest, windows-latest,
+      # macos-latest), check_flags 'c("--no-manual", "--as-cran")',
+      # covr coverage uploaded to Codecov.
+      covr: true
+    secrets:
+      codecov_token: ${{ secrets.CODECOV_TOKEN }}
+
+  lint:
+    uses: RECETOX/github-actions/.github/workflows/r-lint.yml@v1
+    with:
+      # Advisory by design: false keeps lintr non-blocking (the equivalent
+      # of continue-on-error, handled by the shared workflow input). Flip to
+      # true once the package is lint-clean.
+      fail_on_lint: false
+
+  pkgdown:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: rcheck
+    uses: RECETOX/github-actions/.github/workflows/r-pkgdown.yml@v1
+    with:
+      deploy: true
+    # the gh-pages push inside the reusable uses the implicit GITHUB_TOKEN -
+    # the caller only has to GRANT the permission scope it needs:
+    permissions:
+      contents: write

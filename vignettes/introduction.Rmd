@@ -1,0 +1,23 @@
+---
+title: "Introduction to packagename"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to packagename}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+`packagename` is a RECETOX R package. Replace this text with a real
+introduction: what the package does and the core workflow.
+
+```{r}
+library(packagename)
+hello("RECETOX")
+```
+
+Replace this vignette (`vignettes/introduction.Rmd`) with usage guidance,
+then build the site locally with `pkgdown::build_site()`.

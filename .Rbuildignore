@@ -1,0 +1,13 @@
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$
+^configure\.py$
+^CITATION\.cff$
+^\.lintr$
+^\.pre-commit-config\.yaml$
+^SECURITY\.md$
+^CONTRIBUTING\.md$
+^DEVELOPMENT\.md$
+^.*\.Rproj$
+^\.Rproj\.user$

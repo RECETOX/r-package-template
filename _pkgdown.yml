@@ -1,0 +1,15 @@
+url: https://RECETOX.github.io/packagename/
+
+template:
+  bootstrap: 5
+
+reference:
+  - title: Functions
+    contents:
+      - hello
+
+articles:
+  - title: Get started
+    navbar: Guides
+    contents:
+      - introduction
