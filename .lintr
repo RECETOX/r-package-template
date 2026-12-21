@@ -1,7 +1,4 @@
-# Read by lintr (and the shared r-lint.yml workflow). Default linters;
-# vignettes are excluded (prose, not code logic).
-linters: linters_with_defaults()
-
-exclusions: list(
-    "vignettes"
+linters: linters_with_defaults(
+    line_length_linter = line_length_linter(120)
   )
+exclusions: list("vignettes")
