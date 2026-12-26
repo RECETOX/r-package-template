@@ -18,12 +18,11 @@ concurrency:
 
 jobs:
   rcheck:
+    # Defaults: R release x (ubuntu-latest, windows-latest, macos-latest),
+    # check_flags 'c("--no-manual", "--as-cran")', covr coverage uploaded to
+    # Codecov. Coverage is not opt-in here - R coverage is org policy, so the
+    # reusable always runs it.
     uses: RECETOX/github-actions/.github/workflows/r-package.yml@v1
-    with:
-      # Defaults: R release x (ubuntu-latest, windows-latest,
-      # macos-latest), check_flags 'c("--no-manual", "--as-cran")',
-      # covr coverage uploaded to Codecov.
-      covr: true
     secrets:
       codecov_token: ${{ secrets.CODECOV_TOKEN }}
 
