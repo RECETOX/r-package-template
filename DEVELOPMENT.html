@@ -61,7 +61,7 @@
 <code class="sourceCode R"><span><span class="fu">devtools</span><span class="fu">::</span><span class="fu">check</span><span class="op">(</span><span class="op">)</span>       <span class="co"># mirrors the shared r-package.yml workflow (R CMD check)</span></span>
 <span><span class="fu">lintr</span><span class="fu">::</span><span class="fu"><a href="https://lintr.r-lib.org/reference/lint.html" class="external-link">lint_package</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># mirrors the shared r-lint.yml workflow</span></span>
 <span><span class="fu">pkgdown</span><span class="fu">::</span><span class="fu"><a href="https://pkgdown.r-lib.org/reference/build_site.html" class="external-link">build_site</a></span><span class="op">(</span><span class="op">)</span>   <span class="co"># preview the reference site (docs/)</span></span>
-<span><span class="fu">covr</span><span class="fu">::</span><span class="fu"><a href="https://covr.r-lib.org/reference/codecov.html" class="external-link">codecov</a></span><span class="op">(</span><span class="op">)</span>         <span class="co"># coverage; CI uploads to Codecov when covr is enabled</span></span></code></pre></div>
+<span><span class="fu">covr</span><span class="fu">::</span><span class="fu"><a href="https://covr.r-lib.org/reference/codecov.html" class="external-link">codecov</a></span><span class="op">(</span><span class="op">)</span>         <span class="co"># coverage; r-package.yml always runs it, CI uploads with the token</span></span></code></pre></div>
 <p>Fix notes, warnings and errors before opening a pull request; CI will be red otherwise.</p>
 </div>
 <div class="section level2">
